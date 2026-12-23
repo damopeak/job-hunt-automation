@@ -3,8 +3,14 @@
 .env.*
 !.env.example
 
-# Personal data: real candidate profile, CVs and cover letters
+# Personal data: real candidate profile, CV profile, CVs and cover letters, application log
 scraper/profile.json
+scraper/cv_profile.json
+scraper/apply_log.json
+scraper/applications/
+scraper/google_service_account.json
+scraper/descriptions.sqlite
+*.sqlite
 *.pdf
 *.docx
 

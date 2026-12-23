@@ -6,7 +6,7 @@ but entirely FAKE data, generated relative to today's date.
 
     python demo_server.py
 
-Any password is accepted on the login screen. No Netlify, Airtable or Google account is needed
+Any password is accepted on the login screen. No Netlify or Google account is needed
 (standard library only). Changes you make (flag, dismiss, I applied, moving tracker cards) are
 kept in memory until the server stops, so the pages behave as they would for real.
 """

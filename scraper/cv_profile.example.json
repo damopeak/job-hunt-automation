@@ -1,0 +1,47 @@
+{
+  "name": "Jordan Example",
+  "contact": ["London, UK", "+44 7000 000000", "jordan@example.com"],
+  "letter_header": ["1 Example Road", "London AB1 2CD", "+44 7000 000000", "jordan@example.com"],
+  "education": [
+    {"what": "BSc Economics (2:1) | University of Example", "when": "Sep 2022 – Jul 2025"},
+    {"what": "A Levels: A A B (Economics, Mathematics, History) | Example Sixth Form", "when": "Sep 2020 – Jun 2022"}
+  ],
+  "experience": [
+    {
+      "key": "business",
+      "head": "Founder | Example Online Retail",
+      "when": "Aug 2022 – Present",
+      "defaults": {
+        "sales": [
+          "Call and email wholesale suppliers every week, opening the accounts behind the business's product range.",
+          "Qualify each prospect before investing time, checking who makes the decision and whether their terms work.",
+          "Log every call and follow-up in a Google Sheets pipeline so no conversation stalls without a next step."
+        ],
+        "analyst": [
+          "Analyse margin, sell-through and returns across every product line each week.",
+          "Test pricing changes on single lines before rolling them out, keeping only those the data supports.",
+          "Automate reporting in Python so weekly figures are ready without manual exports."
+        ]
+      }
+    },
+    {
+      "key": "internship",
+      "head": "Analyst Intern | Example Capital",
+      "when": "Jan 2023 – Apr 2023",
+      "defaults": {
+        "sales": ["Researched target companies and prepared outreach lists for the partners."],
+        "analyst": ["Built comparable-company tables and summarised findings for weekly investment meetings."]
+      }
+    }
+  ],
+  "skills": {
+    "sales": ["<b>Sales:</b> prospecting, qualification, CRM hygiene, negotiation", "<b>Tools:</b> Google Sheets, HubSpot, Python"],
+    "analyst": ["<b>Analysis:</b> Excel, SQL, Python (pandas), dashboards", "<b>Tools:</b> Google Sheets, Power BI, Git"]
+  },
+  "extracurricular": [
+    {"head": "Volunteer | Example Youth Club", "when": "2019 – 2022", "bullets": ["Ran weekly coding sessions for 12 students."]}
+  ],
+  "banned": [
+    {"pattern": "£\\s?100k", "message": "uses an outdated revenue figure"}
+  ]
+}

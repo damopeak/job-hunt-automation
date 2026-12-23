@@ -30,34 +30,21 @@ from scrapers import description_fetcher
 # same truncated-Adzuna-description bug was found affecting live scrapes too.
 MIN_USABLE_DESCRIPTION_CHARS = config.MIN_USABLE_DESCRIPTION_CHARS
 
-HEADERS = {"Authorization": f"Bearer {config.AIRTABLE_TOKEN}", "Content-Type": "application/json"}
-BASE_URL = f"https://api.airtable.com/v0/{config.AIRTABLE_BASE_ID}/{config.AIRTABLE_TABLE_NAME}"
+from jobs_store import JobStore
+
+
+# Jobs live in the Google Sheet since 18 Oct 2026 (descriptions in descriptions.sqlite); see jobs_store.py.
+# The records keep Airtable's {"id", "fields"} shape, so everything below is unchanged.
+_store = JobStore()
 
 
 def fetch_not_applied() -> list:
-    records = []
-    offset = None
-    while True:
-        params = {"pageSize": 100, "filterByFormula": "{Status}='Not applied'"}
-        if offset:
-            params["offset"] = offset
-        resp = requests.get(BASE_URL, headers=HEADERS, params=params, timeout=15)
-        resp.raise_for_status()
-        data = resp.json()
-        records.extend(data.get("records", []))
-        offset = data.get("offset")
-        if not offset:
-            break
-    return records
+    return _store.records(status="Not applied", with_description=True)
 
 
 def update_records(updates: list):
     """updates: list of {"id": ..., "fields": {...}}"""
-    for i in range(0, len(updates), 10):
-        batch = updates[i:i + 10]
-        resp = requests.patch(BASE_URL, headers=HEADERS, json={"records": batch, "typecast": True}, timeout=15)
-        resp.raise_for_status()
-        time.sleep(0.25)
+    _store.update(updates)
 
 
 def main():

@@ -572,7 +572,7 @@
           : `<button type="button" class="flag-btn applied-btn" data-applied-id="${escapeHtml(j.id)}">I Applied</button>`
         }</td>
         <td data-label="Flag"><button type="button" class="flag-btn ${j.flagCategory ? "is-flagged" : ""}" data-flag-id="${escapeHtml(j.id)}" title="${j.flagCategory ? escapeHtml(j.flagCategory) + (j.flagNote ? ': ' + escapeHtml(j.flagNote) : '') : ''}">${j.flagCategory ? "🚩 Flagged" : "🚩 Flag"}</button></td>
-        <td data-label="Not Applying"><button type="button" class="flag-btn" data-dismiss-id="${escapeHtml(j.id)}" title="Marks it Rejected in Airtable and hides it here — stays in the data, doesn't get deleted">Not Applying</button></td>
+        <td data-label="Not Applying"><button type="button" class="flag-btn" data-dismiss-id="${escapeHtml(j.id)}" title="Marks it Rejected in your jobs Sheet and hides it here — stays in the data, doesn't get deleted">Not Applying</button></td>
       </tr>
     `).join("");
 
@@ -725,11 +725,11 @@
         if (resp.status === 401) { localStorage.removeItem("dashboardKey"); showLogin(true); return; }
         if (!resp.ok) throw new Error(`Save failed (${resp.status})`);
 
-        // Also sync the Airtable Status field, not just the Google Sheet
+        // Also sync the job's Status field in the jobs Sheet, not just the application
         // tracker — otherwise this job keeps showing under the "Not applied"
-        // filter here even though you've applied. Found 06 Aug 2026. Status is
-        // a fixed single-select in Airtable — "Applied" isn't a valid choice,
-        // "Waiting for response" is the existing option for this.
+        // filter here even though you've applied. Found 06 Aug 2026. Status uses
+        // a fixed set of values (it began as an Airtable single-select): "Applied"
+        // isn't one of them, "Waiting for response" is the option for this.
         const statusResp = await fetch("/api/dismiss", {
           method: "POST",
           headers: { "content-type": "application/json", "x-dashboard-key": localStorage.getItem("dashboardKey") || "" },
@@ -737,7 +737,7 @@
         });
         if (statusResp.ok) {
           job.status = "Waiting for response";
-        } // if this leg fails, the tracker write already succeeded — don't block on it, just leave the Airtable status as-is
+        } // if this leg fails, the tracker write already succeeded — don't block on it, just leave the job's status as-is
 
         appliedSet.add(jobId);
         localStorage.setItem("appliedIds", JSON.stringify([...appliedSet]));
@@ -801,7 +801,7 @@
       });
       if (resp.status === 401) { localStorage.removeItem("dashboardKey"); showLogin(true); return; }
       if (!resp.ok) throw new Error(`Dismiss failed (${resp.status})`);
-      // Soft-dismiss only in Airtable (Status -> "Rejected by me") — the record
+      // Soft-dismiss only in the jobs Sheet (Status -> "Rejected by me") — the record
       // itself isn't deleted there, since flagged-but-dismissed jobs still need
       // reviewing. Removing it from the in-memory list just hides it from this
       // view immediately rather than waiting on a full reload.

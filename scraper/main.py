@@ -9,7 +9,7 @@ from apscheduler.triggers.interval import IntervalTrigger
 
 import config
 import rater
-from airtable_client import AirtableClient
+from jobs_store import JobStore  # Google Sheet storage (replaced Airtable 18 Oct 2026)
 from matching import compile_terms, any_match
 from scrapers import (
     reed, adzuna,
@@ -104,7 +104,7 @@ def _normalize_title(title: str) -> str:
 
 def run():
     logger.info("── Job scrape started ──────────────────────────────")
-    client = AirtableClient(config.AIRTABLE_TOKEN, config.AIRTABLE_BASE_ID, config.AIRTABLE_TABLE_NAME)
+    client = JobStore()
 
     try:
         seen_urls = client.get_all_urls()
@@ -125,7 +125,7 @@ def run():
     total_new = 0
 
     def _process_job(job) -> bool:
-        """Returns True if job was added to Airtable."""
+        """Returns True if job was added to the Google Sheet."""
         if not job.url or job.url in seen_urls:
             return False
         if _is_excluded(job.title):
@@ -257,7 +257,7 @@ def run():
         logger.info(f"  '{keyword}': {len(jobs)} found, {new} new added")
         total_new += new
 
-    logger.info(f"── Done: {total_new} new jobs sent to Airtable ────────")
+    logger.info(f"── Done: {total_new} new jobs added to the Google Sheet ────────")
 
 
 if __name__ == "__main__":
